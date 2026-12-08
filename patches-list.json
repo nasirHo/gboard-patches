@@ -1,5 +1,135 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0-dev.1",
+  "patches": [
+    {
+      "name": "Change package name",
+      "description": "Changes the package name so the patched Gboard installs alongside the stock (system) Gboard instead of replacing it. Google account features such as sync and server-side settings may not work in the renamed copy.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.8.3.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The package name of the patched app. Keep the default prefix \"com.google.android.inputmethod.latin.\" unless you have a reason not to.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.google.android.inputmethod.latin.morphe",
+          "values": {
+            "Default": "com.google.android.inputmethod.latin.morphe"
+          }
+        },
+        {
+          "key": "signingCertificateSha256",
+          "title": "Signing certificate SHA-256",
+          "description": "SHA-256 digest (64 hex characters) of the certificate the patched APK is signed with. Gboard checks its own signature at startup; the renamed copy is trusted only when signed with this certificate. Leave blank to trust the renamed package regardless of certificate (e.g. when signing on-device with an unknown key).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "0B4330FF6223962B5B8EEAF0C72A0A505AE619AC959D09DEED4F9C3762A3B835",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Enable Rambler",
+      "description": "Makes Rambler (natural voice typing) selectable in Voice typing settings. Gboard turns it on with server flags, which a renamed, re-signed Gboard cannot receive.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.8.3.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Traditional Chinese double pinyin",
+      "description": "Adds the Pinyin scheme setting (double pinyin: Microsoft, flyPY, Ziranma, Unispim, Pinyin PlusPlus, Intelligent ABC) to the Traditional Chinese pinyin keyboard.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.8.3.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Voice typing fixes",
+      "description": "Saves battery when Rambler is the dictation type, by keeping the Smart Dictation stack that PixelBoard's Advanced Voice Typing turns on at its stock (off) state. Standard voice typing can fall back to Google's server recognizer when the language has no on-device model, and reuses the on-device model check instead of repeating it on every keyboard open. A changed dictation type takes effect after Gboard restarts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.8.3.1022711984-release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
 }
