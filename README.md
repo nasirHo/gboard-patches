@@ -8,6 +8,33 @@ Patches for apps I like.
 
 <!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
 
+### Gboard: build together with PixelBoard
+
+The main patch here is **Traditional Chinese double pinyin** for Gboard 18.8.3.
+Other features (package rename, Rambler, AI writing tools) come from
+[PixelBoard](https://github.com/Akshayykadam/PixelBoard), applied in the same run:
+
+```bash
+scripts/build-with-pixelboard.sh \
+  --cli morphe-desktop-all.jar \
+  --pixelboard patches-1.4.0.mpp \
+  --apk gboard-18.8.3.1022711984-arm64-v8a.apk \
+  --keystore my.keystore --password-file my.keystore.password
+```
+
+The script:
+
+- builds this repo's patches (skip with `--skip-build`)
+- reads the certificate SHA-256 from the keystore and passes it to PixelBoard's
+  `Package Rename`, so the renamed app passes Gboard's startup signature check
+- disables this repo's `Change package name` and `Enable Rambler`, which overlap with PixelBoard
+  (they stay available for using this repo on its own)
+
+The output defaults to `out/gboard-pixelboard-shuangpin.apk`, package `com.akshaykadam.pixelboard`.
+Keep using the same keystore, or the next build can't be installed as an update.
+PixelBoard's patches support Gboard `18.8.3.1022711984-release-arm64-v8a`;
+check its patch list again before moving to another Gboard version.
+
 ### How to use these patches
 
 Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
