@@ -13,14 +13,13 @@ plugins {
 group = "app.template"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Gboard Patches"
+        description = "Double pinyin for Gboard's Traditional Chinese pinyin keyboard"
+        source = "git@github.com:nasirHo/gboard-patches.git"
+        author = "nasirHo"
+        contact = "https://github.com/nasirHo/gboard-patches/issues"
+        website = "https://github.com/nasirHo/gboard-patches"
         license = "GPLv3"
     }
 }
