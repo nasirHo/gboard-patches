@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build one Gboard APK with PixelBoard's patches plus this repo's
-# "Traditional Chinese double pinyin" patch.
+# "Traditional Chinese double pinyin" and "Voice typing fixes" patches.
 #
 # PixelBoard (https://github.com/Akshayykadam/PixelBoard) provides the package
 # rename, signature check fix, Rambler and AI writing tools. Our own

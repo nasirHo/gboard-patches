@@ -14,6 +14,7 @@ Supported Gboard version: `18.8.3.1022711984-release-arm64-v8a`.
 | Traditional Chinese double pinyin | on | Adds a "Pinyin scheme" setting to the zh-TW pinyin keyboard: full pinyin, flyPY (小鶴), Microsoft, Ziguang (紫光), PlusPlus (拼音加加), ABC (智能 ABC) and Ziranma (自然碼). Words you pick are learned across schemes, and the scheme can be switched without restarting. |
 | Change package name | on | Renames the app (default `com.google.android.inputmethod.latin.morphe`) so it installs next to the stock Gboard, and lets Gboard's startup signature check accept your signing certificate. |
 | Enable Rambler | on | Turns on Rambler voice typing and its settings, which Google normally enables from its servers. A re-signed app can't receive those server flags. |
+| Voice typing fixes | on | Saves battery when Rambler is the dictation type: the Smart Dictation flags PixelBoard's Advanced Voice Typing turns on stay at their stock (off) value, as in [Jason Wu's Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). With Standard voice typing, lets it use Google's server recognizer when the language has no on-device model, and reuses the on-device model check instead of repeating it on every keyboard open. Works with or without PixelBoard. A changed dictation type takes effect after Gboard restarts. |
 
 Known limits of double pinyin:
 
@@ -43,6 +44,7 @@ The script:
   `Package Rename`, so the renamed app passes Gboard's startup signature check
 - disables this repo's `Change package name` and `Enable Rambler`, which overlap with PixelBoard
   (they stay available for using this repo on its own)
+- keeps this repo's `Voice typing fixes`, which adjusts PixelBoard's Advanced Voice Typing
 
 The output defaults to `out/gboard-pixelboard-shuangpin.apk`, package `com.akshaykadam.pixelboard`.
 Keep using the same keystore, or the next build can't be installed as an update.
@@ -197,4 +199,6 @@ Gboard Patches are licensed under the [GNU General Public License v3.0](LICENSE)
 
 - [PixelBoard](https://github.com/Akshayykadam/PixelBoard) by Akshay Kadam (GPLv3): the startup signature
   check fix and the Rambler flag overrides are ported from it.
+- [Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) by Jason Wu (GPLv3): the voice typing
+  fixes are ported from it.
 - [Morphe](https://github.com/MorpheApp): patcher and patches template.
