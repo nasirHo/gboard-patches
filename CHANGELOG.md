@@ -1,3 +1,10 @@
+## [1.0.0-dev.2](https://github.com/nasirHo/gboard-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-09)
+
+### ✨ New Features
+
+* Add dictation type restart, Rambler auto stop, airplane mode S3 and Rambler selector fix ([4e45457](https://github.com/nasirHo/gboard-patches/commit/4e454578f3efbf06ddcdf71e50119c21e640eba3))
+* Add Rambler voice corrections, zh-TW voice punctuation and small feature flag patches ([5f797d3](https://github.com/nasirHo/gboard-patches/commit/5f797d3cc364f91f3f60cb5073400271a12b8267))
+
 ## 1.0.0-dev.1 (2026-12-08)
 
 ### ✨ New Features
