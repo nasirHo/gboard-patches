@@ -104,8 +104,8 @@ public final class VoiceTypingFixes {
     /**
      * Whether Rambler was the selected dictation type when this process first asked. Kept for the
      * whole process, as in Jason Wu's patches: Gboard builds its dictation stack once, so following
-     * a later switch would leave that stack half enabled. A changed dictation type therefore takes
-     * effect once Gboard restarts.
+     * a later switch would leave that stack half enabled. Switching the dictation type in Voice
+     * typing settings therefore restarts Gboard ({@link DictationTypeRestart}).
      */
     static boolean isRamblerSelected() {
         Boolean latched = ramblerSelected;
@@ -118,11 +118,14 @@ public final class VoiceTypingFixes {
             return false;
         }
         boolean selected = false;
+        Context context = null;
+        boolean read = false;
         RESOLVING.set(Boolean.TRUE);
         try {
-            Context context = applicationContext();
+            context = applicationContext();
             if (context != null) {
                 selected = readRamblerSelection(context);
+                read = true;
             } else {
                 Log.w(TAG, "No application context yet, using Standard dictation flags");
             }
@@ -131,15 +134,23 @@ public final class VoiceTypingFixes {
         } finally {
             RESOLVING.remove();
         }
+        boolean latchedNow = false;
+        boolean result;
         synchronized (LOCK) {
             if (ramblerSelected == null) {
                 ramblerSelected = Boolean.valueOf(selected);
+                latchedNow = true;
                 Log.i(TAG, "Dictation type for this process: "
                         + (selected ? "Rambler (Smart Dictation flags kept at stock)"
                                 : "Standard (S3 fallback on)"));
             }
-            return ramblerSelected.booleanValue();
+            result = ramblerSelected.booleanValue();
         }
+        if (latchedNow && read) {
+            // Restart Gboard when the dictation type is switched in Voice typing settings.
+            DictationTypeRestart.watch(context, result);
+        }
+        return result;
     }
 
     /**

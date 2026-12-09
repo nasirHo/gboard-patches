@@ -13,16 +13,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.template.patches.gboard.rambler.ConfigurableFlagGetterFingerprint
+import app.template.patches.gboard.shared.wrapMethod
 import app.template.patches.shared.Constants.COMPATIBILITY_GBOARD
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 internal const val FLAG_OVERRIDES_CLASS = "Lapp/template/extension/gboard/FlagOverrides;"
 private const val APPLY =
@@ -78,40 +74,6 @@ internal fun BytecodePatchContext.enableFlagOverride(override: FlagOverride) {
 }
 
 /**
- * Moves [method]'s code to a private method named `<name>MorpheVoiceFixes` and gives [method]
- * the new [body], which can call the original. Whatever other patches inserted into [method]
- * moves along, so code in [body] runs after all of it.
- */
-private fun MutableClass.wrapMethod(method: MutableMethod, body: String): String {
-    val originalName = method.name + ORIGINAL_SUFFIX
-    if (methods.any { it.name == originalName }) {
-        throw PatchException("$type->${method.name} is already wrapped")
-    }
-    val isStatic = AccessFlags.STATIC.isSet(method.accessFlags)
-    val original = ImmutableMethod(
-        type,
-        originalName,
-        method.parameters,
-        method.returnType,
-        AccessFlags.PRIVATE.value or (if (isStatic) AccessFlags.STATIC.value else 0),
-        method.annotations,
-        method.hiddenApiRestrictions,
-        method.implementation,
-    ).toMutable()
-    if (!methods.remove(method) || !methods.add(original)) {
-        throw PatchException("Could not move $type->${method.name}")
-    }
-    addMethod(
-        method.name,
-        AccessFlags.getAccessFlagsForMethod(method.accessFlags).toList(),
-        method.returnType,
-        method.parameterTypes.map { it.toString() },
-        body,
-    )
-    return originalName
-}
-
-/**
  * Combined with PixelBoard: wrap its Advanced Voice policy
  * `static Object maybeForceStockFlag(String name, Object value)` so FlagOverrides.apply sees the
  * flag name, the value PixelBoard's policy got and the value it chose. PixelBoard calls the
@@ -140,6 +102,7 @@ private fun BytecodePatchContext.hookPixelBoardPolicy(): Boolean {
     val original = "${PIXELBOARD_FORCE_METHOD}$ORIGINAL_SUFFIX"
     policyClass.wrapMethod(
         force,
+        ORIGINAL_SUFFIX,
         """
             invoke-static { p0, p1 }, $PIXELBOARD_STOCK_POLICY->$original($STRING$OBJECT)$OBJECT
             move-result-object v0
@@ -168,6 +131,7 @@ private fun BytecodePatchContext.hookFlagGetter(flagClassType: String) {
     val original = "g$ORIGINAL_SUFFIX"
     flagClass.wrapMethod(
         getter,
+        ORIGINAL_SUFFIX,
         """
             invoke-direct { p0 }, $flagClassType->$original()$OBJECT
             move-result-object v0

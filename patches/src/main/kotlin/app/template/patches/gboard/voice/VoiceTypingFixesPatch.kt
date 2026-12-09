@@ -1,5 +1,6 @@
 /*
- * Voice typing flag fixes: Rambler battery fix and Smart Dictation S3 fallback / SbG check caching.
+ * Voice typing flag fixes: Rambler battery fix and Smart Dictation S3 fallback / SbG check caching,
+ * plus a Gboard restart when the dictation type changes in Voice typing settings.
  *
  * Flag choices ported from Jason Wu's Gboard-patches (https://github.com/jasonwu1994/Gboard-patches,
  * Advanced Voice Typing), licensed under GPLv3. Works on top of PixelBoard's Advanced Voice Typing
@@ -43,7 +44,8 @@ val voiceTypingFixesPatch = bytecodePatch(
         "stack that PixelBoard's Advanced Voice Typing turns on at its stock (off) state. " +
         "Standard voice typing can fall back to Google's server recognizer when the language has " +
         "no on-device model, and reuses the on-device model check instead of repeating it on " +
-        "every keyboard open. A changed dictation type takes effect after Gboard restarts.",
+        "every keyboard open. Switching the dictation type in Voice typing settings restarts " +
+        "Gboard and reopens that page, so the new type takes effect right away.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
