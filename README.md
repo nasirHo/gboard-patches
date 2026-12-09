@@ -15,6 +15,11 @@ Supported Gboard version: `18.8.3.1022711984-release-arm64-v8a`.
 | Change package name | on | Renames the app (default `com.google.android.inputmethod.latin.morphe`) so it installs next to the stock Gboard, and lets Gboard's startup signature check accept your signing certificate. |
 | Enable Rambler | on | Turns on Rambler voice typing and its settings, which Google normally enables from its servers. A re-signed app can't receive those server flags. |
 | Voice typing fixes | on | Saves battery when Rambler is the dictation type: the Smart Dictation flags PixelBoard's Advanced Voice Typing turns on stay at their stock (off) value, as in [Jason Wu's Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). With Standard voice typing, lets it use Google's server recognizer when the language has no on-device model, and reuses the on-device model check instead of repeating it on every keyboard open. Works with or without PixelBoard. A changed dictation type takes effect after Gboard restarts. |
+| Rambler voice corrections | on | Adds Rambler's voice corrections list to its settings ("Remember corrected words", "Clear all corrected words", import/export) and turns on the on-device store that keeps it, as in Jason Wu's Gboard-patches. |
+| Traditional Chinese voice punctuation | on | Automatic punctuation for zh-TW with Advanced Voice Typing (Smart Dictation): admits zh-TW, downloads its punctuation model once per start and keeps the formatter on, as in Jason Wu's Gboard-patches. Needs PixelBoard's Advanced Voice Typing to have an effect. |
+| Bluetooth microphone setting | on | Adds "Use Bluetooth microphone" to Voice typing settings. |
+| Inline suggestions | on | Adds Smart Compose (inline suggestions) to Text correction settings. |
+| Close proactive suggestions | on | Adds a close button to the proactive suggestions row. |
 
 Known limits of double pinyin:
 

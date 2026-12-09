@@ -24,8 +24,8 @@ import java.lang.reflect.Method;
  * opens. While Rambler is selected, those flags therefore keep their stock value. With Standard
  * dictation, PixelBoard's values stay, and S3 fallback is turned on as well.
  *
- * <p>The patch calls {@link #apply(String, Object, Object)} after PixelBoard's flag policy or,
- * without PixelBoard, after every configurable flag read.
+ * <p>{@link FlagOverrides} calls {@link #apply(String, Object, Object)} after PixelBoard's flag
+ * policy or, without PixelBoard, after every configurable flag read.
  */
 @SuppressWarnings("unused")
 public final class VoiceTypingFixes {
