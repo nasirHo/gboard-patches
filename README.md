@@ -14,12 +14,15 @@ Supported Gboard version: `18.8.3.1022711984-release-arm64-v8a`.
 | Traditional Chinese double pinyin | on | Adds a "Pinyin scheme" setting to the zh-TW pinyin keyboard: full pinyin, flyPY (小鶴), Microsoft, Ziguang (紫光), PlusPlus (拼音加加), ABC (智能 ABC) and Ziranma (自然碼). Words you pick are learned across schemes, and the scheme can be switched without restarting. |
 | Change package name | on | Renames the app (default `com.google.android.inputmethod.latin.morphe`) so it installs next to the stock Gboard, and lets Gboard's startup signature check accept your signing certificate. |
 | Enable Rambler | on | Turns on Rambler voice typing and its settings, which Google normally enables from its servers. A re-signed app can't receive those server flags. |
-| Voice typing fixes | on | Saves battery when Rambler is the dictation type: the Smart Dictation flags PixelBoard's Advanced Voice Typing turns on stay at their stock (off) value, as in [Jason Wu's Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). With Standard voice typing, lets it use Google's server recognizer when the language has no on-device model, and reuses the on-device model check instead of repeating it on every keyboard open. Works with or without PixelBoard. A changed dictation type takes effect after Gboard restarts. |
+| Voice typing fixes | on | Saves battery when Rambler is the dictation type: the Smart Dictation flags PixelBoard's Advanced Voice Typing turns on stay at their stock (off) value, as in [Jason Wu's Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). With Standard voice typing, lets it use Google's server recognizer when the language has no on-device model, and reuses the on-device model check instead of repeating it on every keyboard open. Works with or without PixelBoard. Switching the dictation type in Voice typing settings restarts Gboard and reopens that page, so the new type takes effect right away. |
 | Rambler voice corrections | on | Adds Rambler's voice corrections list to its settings ("Remember corrected words", "Clear all corrected words", import/export) and turns on the on-device store that keeps it, as in Jason Wu's Gboard-patches. |
 | Traditional Chinese voice punctuation | on | Automatic punctuation for zh-TW with Advanced Voice Typing (Smart Dictation): admits zh-TW, downloads its punctuation model once per start and keeps the formatter on, as in Jason Wu's Gboard-patches. Needs PixelBoard's Advanced Voice Typing to have an effect. |
 | Bluetooth microphone setting | on | Adds "Use Bluetooth microphone" to Voice typing settings. |
 | Inline suggestions | on | Adds Smart Compose (inline suggestions) to Text correction settings. |
 | Close proactive suggestions | on | Adds a close button to the proactive suggestions row. |
+| Rambler auto stop | on | Ends Rambler voice typing after a number of seconds without speech, keeping the text (option `rambler_auto_stop_seconds`, 1-59, default 5). Standard voice typing keeps Gboard's own timeout. Ported from Jason Wu's Gboard-patches. |
+| Voice typing in airplane mode over Wi-Fi | on | Lets voice typing use Google's server recognizer in airplane mode when Wi-Fi is connected; Gboard otherwise treats airplane mode as having no network. Ported from Jason Wu's Gboard-patches. |
+| Rambler selector in voice settings | on | With PixelBoard: keeps Rambler selectable on the Voice typing page after switching to Standard, and lets PixelBoard follow the dictation type chosen there. Does nothing without PixelBoard. |
 
 Known limits of double pinyin:
 
@@ -31,8 +34,9 @@ Known limits of double pinyin:
 ### Gboard: build together with PixelBoard
 
 The main patch here is **Traditional Chinese double pinyin** for Gboard 18.8.3.
-Other features (package rename, Rambler, AI writing tools) come from
-[PixelBoard](https://github.com/Akshayykadam/PixelBoard), applied in the same run:
+Package rename, Rambler, AI writing tools and the keyboard look come from
+[PixelBoard](https://github.com/Akshayykadam/PixelBoard), applied in the same run; the voice typing
+and Rambler patches of this repo build on top of it:
 
 ```bash
 scripts/build-with-pixelboard.sh \
@@ -49,7 +53,13 @@ The script:
   `Package Rename`, so the renamed app passes Gboard's startup signature check
 - disables this repo's `Change package name` and `Enable Rambler`, which overlap with PixelBoard
   (they stay available for using this repo on its own)
-- keeps this repo's `Voice typing fixes`, which adjusts PixelBoard's Advanced Voice Typing
+- keeps every other patch of this repo on; set the Rambler auto stop time with
+  `--rambler-auto-stop SECONDS` (default 5)
+
+The flag-based patches of this repo (`Voice typing fixes`, `Rambler voice corrections`,
+`Bluetooth microphone setting`, `Inline suggestions`, `Close proactive suggestions`) take effect
+through PixelBoard's Advanced Voice Typing: they stop working if
+"Enable Advanced Voice Typing" is turned off in PixelBoard's settings.
 
 The output defaults to `out/gboard-pixelboard-shuangpin.apk`, package `com.akshaykadam.pixelboard`.
 Keep using the same keystore, or the next build can't be installed as an update.
@@ -95,5 +105,6 @@ Gboard Patches are licensed under the [GNU General Public License v3.0](LICENSE)
 - [PixelBoard](https://github.com/Akshayykadam/PixelBoard) by Akshay Kadam (GPLv3): the startup signature
   check fix and the Rambler flag overrides are ported from it.
 - [Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) by Jason Wu (GPLv3): the voice typing
-  fixes are ported from it.
+  fixes, dictation type restart, Rambler voice corrections and auto stop, zh-TW voice punctuation,
+  airplane mode voice typing, the Rambler selector scope and the single-flag features are ported from it.
 - [Morphe](https://github.com/MorpheApp): patcher and patches template.
